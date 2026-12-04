@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roulette – Arctic Casino</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <div class="panel">
+      <div class="wheel-result" id="result">?</div>
+      <div id="msg" class="message"></div>
+
+      <div class="board-wrap">
+        <div>
+          <div class="r-board" id="board"></div>
+          <div class="r-dozens" id="dozens"></div>
+          <div class="r-outside" id="outside"></div>
+        </div>
+      </div>
+
+      <div class="bet-row">
+        <label>Chip</label>
+        <select id="chip">
+          <option>1</option><option>5</option><option selected>10</option>
+          <option>25</option><option>100</option><option>500</option>
+        </select>
+        <span class="muted">Gesetzt: <b id="total">0</b></span>
+        <button class="btn secondary" id="clearBtn">Löschen</button>
+        <button class="btn" id="spinBtn">🎡 Drehen</button>
+      </div>
+      <p class="center muted">Klick auf ein Feld = Chip setzen · Zahl 35:1 · Dutzend 2:1 · Rest 1:1</p>
+    </div>
+  </main>
+
+  <script src="js/wallet.js"></script>
+  <script src="js/roulette.js"></script>
+</body>
+</html>

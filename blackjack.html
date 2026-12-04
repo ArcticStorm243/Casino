@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackjack – Arctic Casino</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <div class="panel">
+      <div class="hand-title">Dealer <span id="dealerScore"></span></div>
+      <div class="hand" id="dealerHand"></div>
+
+      <div id="msg" class="message"></div>
+
+      <div class="hand" id="playerHand"></div>
+      <div class="hand-title">Du <span id="playerScore"></span></div>
+
+      <div id="betArea" class="bet-row">
+        <label>Einsatz</label>
+        <input id="bet" type="number" min="1" value="20">
+        <button class="btn secondary small" data-bet="half">½</button>
+        <button class="btn secondary small" data-bet="double">x2</button>
+        <button class="btn secondary small" data-bet="max">Max</button>
+        <button class="btn" id="dealBtn">Karten geben</button>
+      </div>
+
+      <div id="actions" class="bet-row" hidden>
+        <button class="btn" id="hitBtn">Karte</button>
+        <button class="btn secondary" id="standBtn">Stehen</button>
+        <button class="btn red" id="doubleBtn">Verdoppeln</button>
+      </div>
+
+      <p class="center muted">Blackjack zahlt 3:2 · Dealer steht ab 17</p>
+    </div>
+  </main>
+
+  <script src="js/wallet.js"></script>
+  <script src="js/blackjack.js"></script>
+</body>
+</html>

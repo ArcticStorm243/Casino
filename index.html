@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arctic Casino</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Eingang -->
+  <section id="entrance" class="entrance">
+    <div class="neon">ARCTIC CASINO</div>
+    <div class="doors" id="doors">
+      <div class="door left"></div>
+      <div class="door right"></div>
+    </div>
+    <button class="btn" id="enterBtn">🚪 Eintreten</button>
+    <p class="muted">Nur Spielgeld – kein echtes Geld.</p>
+  </section>
+
+  <!-- Lobby -->
+  <section id="lobby" hidden>
+    <main class="page">
+      <div class="lobby-head">
+        <div class="neon">LOBBY</div>
+        <p class="muted">Wähle ein Spiel. Dein Guthaben gilt für alle Spiele.</p>
+      </div>
+      <div class="lobby-grid">
+        <a class="game-card" href="slots.html">
+          <div class="icon">🎰</div><h2>Slots</h2>
+          <p class="muted">3 gleiche Symbole = Gewinn. Bis zu 100x.</p>
+        </a>
+        <a class="game-card" href="blackjack.html">
+          <div class="icon">🃏</div><h2>Blackjack</h2>
+          <p class="muted">Komm näher an 21 als der Dealer.</p>
+        </a>
+        <a class="game-card" href="roulette.html">
+          <div class="icon">🎡</div><h2>Roulette</h2>
+          <p class="muted">Setze auf Zahlen, Farben oder Dutzende.</p>
+        </a>
+        <a class="game-card" href="crash.html">
+          <div class="icon">🚀</div><h2>Crash</h2>
+          <p class="muted">Steig aus, bevor die Rakete abstürzt.</p>
+        </a>
+        <a class="game-card" href="mines.html">
+          <div class="icon">💣</div><h2>Mines</h2>
+          <p class="muted">Finde Diamanten, weiche den Bomben aus.</p>
+        </a>
+      </div>
+      <p class="center muted" style="margin-top:30px">
+        <button class="btn secondary small" id="resetBtn">Guthaben zurücksetzen</button>
+      </p>
+    </main>
+  </section>
+
+  <script src="js/wallet.js"></script>
+  <script>
+    const entrance = document.getElementById("entrance");
+    const lobby = document.getElementById("lobby");
+
+    function showLobby() {
+      entrance.hidden = true;
+      lobby.hidden = false;
+      renderTopbar("ARCTIC CASINO", false);
+    }
+
+    // Wer schon drin war, sieht direkt die Lobby
+    if (location.search.includes("lobby") || sessionStorage.getItem("entered")) {
+      showLobby();
+    }
+
+    document.getElementById("enterBtn").onclick = () => {
+      document.getElementById("doors").classList.add("open");
+      sessionStorage.setItem("entered", "1");
+      setTimeout(showLobby, 1200);
+    };
+
+    document.getElementById("resetBtn").onclick = () => {
+      if (confirm("Guthaben wirklich auf 1000 Coins zurücksetzen?")) Wallet.set(START_COINS);
+    };
+  </script>
+</body>
+</html>

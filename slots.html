@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slots – Arctic Casino</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <div class="panel center">
+      <div class="reels">
+        <div class="reel">🍒</div>
+        <div class="reel">🔔</div>
+        <div class="reel">7️⃣</div>
+      </div>
+      <div id="msg" class="message"></div>
+      <div class="bet-row">
+        <label>Einsatz</label>
+        <input id="bet" type="number" min="1" value="10">
+        <button class="btn secondary small" data-bet="half">½</button>
+        <button class="btn secondary small" data-bet="double">x2</button>
+        <button class="btn secondary small" data-bet="max">Max</button>
+      </div>
+      <button class="btn" id="spinBtn">🎰 Drehen</button>
+
+      <table class="paytable">
+        <tr><td>7️⃣ 7️⃣ 7️⃣</td><td>100x</td></tr>
+        <tr><td>💎 💎 💎</td><td>50x</td></tr>
+        <tr><td>⭐ ⭐ ⭐</td><td>25x</td></tr>
+        <tr><td>🔔 🔔 🔔</td><td>15x</td></tr>
+        <tr><td>🍋 🍋 🍋</td><td>8x</td></tr>
+        <tr><td>🍒 🍒 🍒</td><td>5x</td></tr>
+        <tr><td>2 gleiche</td><td>1x (Einsatz zurück)</td></tr>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/wallet.js"></script>
+  <script src="js/slots.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crash – Arctic Casino</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <div class="panel">
+      <div class="crash-box">
+        <canvas id="crashCanvas"></canvas>
+        <div class="multiplier" id="mult">1.00x</div>
+      </div>
+      <div id="msg" class="message"></div>
+
+      <div class="bet-row">
+        <label>Einsatz</label>
+        <input id="bet" type="number" min="1" value="10">
+        <button class="btn secondary small" data-bet="half">½</button>
+        <button class="btn secondary small" data-bet="double">x2</button>
+        <button class="btn secondary small" data-bet="max">Max</button>
+      </div>
+      <div class="bet-row">
+        <label>Auto-Cashout bei</label>
+        <input id="auto" type="number" min="1.01" step="0.1" placeholder="aus">
+        <button class="btn" id="startBtn">🚀 Starten</button>
+        <button class="btn red" id="cashBtn" hidden>Cashout</button>
+      </div>
+
+      <div class="history" id="history"></div>
+    </div>
+  </main>
+
+  <script src="js/wallet.js"></script>
+  <script src="js/crash.js"></script>
+</body>
+</html>
